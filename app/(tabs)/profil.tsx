@@ -1,5 +1,15 @@
 import { useRouter } from 'expo-router';
-import { Check, GearSix, Play, Stack as StackIcon } from 'phosphor-react-native';
+import {
+  CaretRight,
+  Check,
+  Crown,
+  Flame,
+  GearSix,
+  Medal,
+  Play,
+  Stack as StackIcon,
+  TrendUp,
+} from 'phosphor-react-native';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,7 +18,7 @@ import { Pressable as P } from 'react-native';
 import { Card } from '@/components/primitives/Card';
 import { ListRow } from '@/components/primitives/ListRow';
 import { Text } from '@/components/primitives/Text';
-import { Callout, PhotoStage, TabBar } from '@/components/pompiers';
+import { PhotoStage, TabBar } from '@/components/pompiers';
 import { usePalette } from '@/lib/PaletteProvider';
 
 /** Screen 16 — Profil. */
@@ -61,6 +71,29 @@ export default function Profil() {
           <ProfilStat k="Niveau" v="07" />
           <ProfilStat k="Acquis" v="61" unit="%" />
         </View>
+
+        <SectionHeader>Progression</SectionHeader>
+        <Card padding={0} radius={14} style={{ marginHorizontal: 20 }}>
+          <ListRow
+            leading={<Flame size={20} weight="thin" color={tokens.text2} />}
+            main="Série"
+            sub="47 jours · record perso 62 j"
+            onPress={() => router.push('/streak')}
+          />
+          <ListRow
+            leading={<TrendUp size={20} weight="thin" color={tokens.text2} />}
+            main="Niveaux & progression"
+            sub="Niveau 07 · 61 % d'acquis"
+            onPress={() => router.push('/levels')}
+          />
+          <ListRow
+            leading={<Medal size={20} weight="thin" color={tokens.text2} />}
+            main="Insignes"
+            sub="4 obtenus sur 9"
+            divider={false}
+            onPress={() => router.push('/achievements')}
+          />
+        </Card>
 
         <SectionHeader>Activité récente</SectionHeader>
         <Card padding={0} radius={14} style={{ marginHorizontal: 20 }}>

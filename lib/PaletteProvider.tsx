@@ -3,31 +3,38 @@ import {
   createContext,
   type PropsWithChildren,
   useContext,
+  useEffect,
   useMemo,
   useState,
 } from 'react';
-import { View } from 'react-native';
+import { Appearance, useColorScheme, View } from 'react-native';
 
 import {
   DEFAULT_PALETTE,
-  DEFAULT_THEME,
   palettes,
   type PaletteName,
   type PaletteTokens,
   type ThemeName,
 } from '@/tokens/palettes';
 
+/**
+ * Override modes for the Apparence setting:
+ *   - 'system' (default) → tracks the OS color scheme
+ *   - 'dark' / 'light'    → forced regardless of OS
+ */
+export type AppearanceMode = 'system' | ThemeName;
+
 type PaletteContextValue = {
   palette: PaletteName;
   theme: ThemeName;
+  appearance: AppearanceMode;
   tokens: PaletteTokens;
   setPalette: (p: PaletteName) => void;
-  setTheme: (t: ThemeName) => void;
+  setAppearance: (m: AppearanceMode) => void;
 };
 
 const PaletteContext = createContext<PaletteContextValue | null>(null);
 
-// Map our token camelCase keys to the CSS variable names exposed in tailwind.config.js.
 function tokensToVars(tokens: PaletteTokens) {
   return vars({
     '--base': tokens.base,
@@ -51,19 +58,36 @@ function tokensToVars(tokens: PaletteTokens) {
 
 export function PaletteProvider({ children }: PropsWithChildren) {
   const [palette, setPalette] = useState<PaletteName>(DEFAULT_PALETTE);
-  const [theme, setTheme] = useState<ThemeName>(DEFAULT_THEME);
+  const [appearance, setAppearance] = useState<AppearanceMode>('system');
 
+  // OS color scheme via React Native's hook + native subscription so the app
+  // reacts live when the user toggles the system theme from Control Center.
+  const systemScheme = useColorScheme();
+  const [systemTheme, setSystemTheme] = useState<ThemeName>(systemScheme === 'light' ? 'light' : 'dark');
+  useEffect(() => {
+    setSystemTheme(systemScheme === 'light' ? 'light' : 'dark');
+  }, [systemScheme]);
+  useEffect(() => {
+    const sub = Appearance.addChangeListener(({ colorScheme }) => {
+      setSystemTheme(colorScheme === 'light' ? 'light' : 'dark');
+    });
+    return () => sub.remove();
+  }, []);
+
+  const theme: ThemeName = appearance === 'system' ? systemTheme : appearance;
   const tokens = palettes[palette][theme];
   const styleVars = useMemo(() => tokensToVars(tokens), [tokens]);
 
   const value = useMemo<PaletteContextValue>(
-    () => ({ palette, theme, tokens, setPalette, setTheme }),
-    [palette, theme, tokens],
+    () => ({ palette, theme, appearance, tokens, setPalette, setAppearance }),
+    [palette, theme, appearance, tokens],
   );
 
   return (
     <PaletteContext.Provider value={value}>
-      <View style={[{ flex: 1 }, styleVars]}>{children}</View>
+      <View style={[{ flex: 1, backgroundColor: tokens.base }, styleVars]}>
+        {children}
+      </View>
     </PaletteContext.Provider>
   );
 }
@@ -74,4 +98,13 @@ export function usePalette() {
     throw new Error('usePalette must be used inside <PaletteProvider>');
   }
   return ctx;
+}
+
+/**
+ * Convenience helper retained for the storybook / debug screens that
+ * historically called `setTheme(...)`. Forces an override.
+ */
+export function useThemeOverride() {
+  const { setAppearance } = usePalette();
+  return (t: ThemeName) => setAppearance(t);
 }

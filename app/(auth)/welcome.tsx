@@ -78,8 +78,8 @@ export default function Welcome() {
         </View>
 
         <View style={{ padding: 24, gap: 8 }}>
-          <Button label="Démarrer" block onPress={() => router.replace('/(tabs)')} />
-          <Button label="Plus tard" variant="ghost" block onPress={() => router.replace('/(tabs)')} />
+          <Button label="Démarrer" block onPress={() => router.replace('/paywall')} />
+          <Button label="Plus tard" variant="ghost" block onPress={() => router.replace('/paywall')} />
         </View>
       </ScrollView>
     </SafeAreaView>

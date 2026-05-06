@@ -30,7 +30,13 @@ export default function Login() {
           <View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
               <Text variant="caption" style={{ color: tokens.text2 }}>Mot de passe</Text>
-              <Text variant="caption" style={{ color: tokens.text2 }}>Oublié ?</Text>
+              <Text
+                variant="caption"
+                style={{ color: tokens.text2 }}
+                onPress={() => router.push('/forgot-password')}
+              >
+                Oublié ?
+              </Text>
             </View>
             <Input value={password} onChangeText={setPassword} secureTextEntry />
           </View>

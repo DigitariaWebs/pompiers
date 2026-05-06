@@ -5,8 +5,10 @@ import {
   CreditCard,
   Globe,
   Lock,
+  Moon,
   Question,
   SquaresFour,
+  Sun,
   SunDim,
   User,
 } from 'phosphor-react-native';
@@ -18,12 +20,26 @@ import { Card } from '@/components/primitives/Card';
 import { ListRow } from '@/components/primitives/ListRow';
 import { Tag } from '@/components/primitives/Tag';
 import { Text } from '@/components/primitives/Text';
-import { usePalette } from '@/lib/PaletteProvider';
+import { type AppearanceMode, usePalette } from '@/lib/PaletteProvider';
+
+const APPEARANCE_LABEL: Record<AppearanceMode, string> = {
+  system: 'Système',
+  dark: 'Sombre',
+  light: 'Clair',
+};
+
+const APPEARANCE_NEXT: Record<AppearanceMode, AppearanceMode> = {
+  system: 'dark',
+  dark: 'light',
+  light: 'system',
+};
 
 /** Screen 17 — Paramètres. */
 export default function Settings() {
-  const { tokens } = usePalette();
+  const { tokens, appearance, setAppearance, theme } = usePalette();
   const router = useRouter();
+
+  const ApparenceIcon = appearance === 'system' ? SunDim : appearance === 'dark' ? Moon : Sun;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: tokens.base }} edges={['top', 'bottom']}>
@@ -42,7 +58,13 @@ export default function Settings() {
         <Card padding={0} radius={14} style={{ marginHorizontal: 20 }}>
           <ListRow leading={<Bell size={20} weight="thin" color={tokens.text2} />} main="Notifications" trailingLabel="Quotidiennes · 19:00" />
           <ListRow leading={<Globe size={20} weight="thin" color={tokens.text2} />} main="Langue" trailingLabel="Français" />
-          <ListRow leading={<SunDim size={20} weight="thin" color={tokens.text2} />} main="Apparence" trailingLabel="Système" />
+          <ListRow
+            leading={<ApparenceIcon size={20} weight="thin" color={tokens.text2} />}
+            main="Apparence"
+            sub={appearance === 'system' ? `Suit le système (actuellement ${theme === 'dark' ? 'sombre' : 'clair'})` : undefined}
+            trailingLabel={APPEARANCE_LABEL[appearance]}
+            onPress={() => setAppearance(APPEARANCE_NEXT[appearance])}
+          />
           <ListRow
             leading={<SquaresFour size={20} weight="thin" color={tokens.text2} />}
             main="Personnaliser le tab bar"

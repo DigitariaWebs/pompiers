@@ -22,7 +22,7 @@ import { usePalette } from '@/lib/PaletteProvider';
  * under data-palette="neo" data-theme="dark".
  */
 export default function PrimitivesStorybook() {
-  const { tokens, palette, theme, setPalette, setTheme } = usePalette();
+  const { tokens, palette, appearance, setPalette, setAppearance } = usePalette();
   const [seg, setSeg] = useState<'cours' | 'qcm' | 'video'>('qcm');
 
   return (
@@ -78,9 +78,10 @@ export default function PrimitivesStorybook() {
               ]}
             />
             <Segmented
-              value={theme}
-              onChange={setTheme}
+              value={appearance}
+              onChange={setAppearance}
               options={[
+                { value: 'system', label: 'Système' },
                 { value: 'dark', label: 'Sombre' },
                 { value: 'light', label: 'Clair' },
               ]}

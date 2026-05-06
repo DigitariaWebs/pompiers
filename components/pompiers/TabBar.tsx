@@ -5,7 +5,9 @@ import {
   House,
   ListBullets,
   MagnifyingGlass,
+  Medal,
   SquaresFour,
+  Target,
   Toolbox,
   TrendUp,
   User,
@@ -45,6 +47,8 @@ const SLOT_ICONS: Record<CustomTabSlot['icon'], ComponentType<{ size: number; co
   search: MagnifyingGlass,
   video: VideoCamera,
   streak: TrendUp,
+  quest: Target,
+  medal: Medal,
 };
 
 /**

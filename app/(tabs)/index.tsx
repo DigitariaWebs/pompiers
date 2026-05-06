@@ -1,98 +1,164 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Card } from '@/components/primitives/Card';
+import { Pill } from '@/components/primitives/Pill';
+import { ProgressRing } from '@/components/primitives/ProgressRing';
+import { Text } from '@/components/primitives/Text';
+import {
+  AiSearchField,
+  ModuleVignette,
+  StreakOrb,
+  TabBar,
+} from '@/components/pompiers';
+import { ModuleIllustration } from '@/components/illustrations/ModuleIllustration';
+import { usePalette } from '@/lib/PaletteProvider';
 
-export default function HomeScreen() {
+/** Screen 13 — Accueil. */
+export default function Home() {
+  const { tokens } = usePalette();
+  const router = useRouter();
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <SafeAreaView style={{ flex: 1, backgroundColor: tokens.base }} edges={['top']}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 110 }}>
+        {/* Greet */}
+        <View
+          style={{
+            paddingHorizontal: 20,
+            paddingTop: 8,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}
+        >
+          <View>
+            <Text variant="micro" style={{ color: tokens.text3 }}>
+              Mardi · 06 mai · garde 24/72
+            </Text>
+            <Text
+              variant="display-m"
+              style={{ color: tokens.text1, marginTop: 6 }}
+            >
+              Bonsoir, Capitaine Vasseur.
+            </Text>
+          </View>
+          <StreakOrb count={47} unitLabel="j" size={36} />
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        {/* Hero session card */}
+        <Card style={{ marginHorizontal: 20, marginTop: 14 }} padding={{ x: 18, y: 18 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: tokens.text2, fontFamily: 'InstrumentSerif_400Regular_Italic', fontSize: 22 }}>
+                Aujourd'hui —{' '}
+                <Text style={{ color: tokens.text1, fontFamily: 'InstrumentSerif_400Regular', fontSize: 22 }}>
+                  Œdème aigu du poumon.
+                </Text>
+              </Text>
+              <Text variant="caption" style={{ color: tokens.text2, marginTop: 8 }}>
+                Deux minutes. Quatre questions. Vous avez raté 2 items la dernière fois.
+              </Text>
+            </View>
+            <ProgressRing value={72} size={84} />
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 14, flexWrap: 'wrap' }}>
+            <Pill label="Cours · 4 min" />
+            <Pill label="QCM · 4 q" tone="accent" />
+            <Pill label="Vidéo · 1:40" />
+          </View>
+        </Card>
+
+        {/* Stats strip */}
+        <View
+          style={{
+            paddingHorizontal: 20,
+            marginTop: 20,
+            flexDirection: 'row',
+            gap: 8,
+          }}
+        >
+          <StatCell k="Série" v="47" unit="j" t="Record perso : 62 j" />
+          <StatCell k="Acquis" v="61" unit="%" t="Pompier complet" />
+          <StatCell k="Cette sem." v="38" unit="m" t="Objectif : 70 m" />
+        </View>
+
+        {/* Section header */}
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'baseline',
+            paddingHorizontal: 20,
+            marginTop: 28,
+            marginBottom: 12,
+          }}
+        >
+          <Text variant="heading-m" style={{ color: tokens.text1 }}>À revoir cette semaine</Text>
+          <Text variant="caption" style={{ color: tokens.text2 }} onPress={() => router.push('/(tabs)/explorer')}>
+            Tout voir
+          </Text>
+        </View>
+
+        <View style={{ paddingHorizontal: 20 }}>
+          <ModuleVignette
+            name="Secourisme — Détresse respiratoire"
+            pct={42}
+            last="Dernière session il y a 3 j · 7/12 bonnes réponses"
+            illustration={<ModuleIllustration name="Secourisme — Détresse respiratoire" />}
+            primary="qcm"
+            onPress={() => router.push('/module/secourisme')}
+            onShortcutPress={(k) =>
+              router.push(
+                k === 'qcm'
+                  ? '/qcm/s1'
+                  : k === 'video'
+                    ? '/module/secourisme/video/v1'
+                    : '/module/secourisme/cours/c1',
+              )
+            }
+          />
+        </View>
+
+        <View style={{ paddingHorizontal: 20, marginTop: 20 }}>
+          <AiSearchField placeholder="Posez une question — ex. autonomie en eau" />
+        </View>
+      </ScrollView>
+
+      <TabBar active="home" />
+    </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+function StatCell({
+  k,
+  v,
+  unit,
+  t,
+}: {
+  k: string;
+  v: string;
+  unit: string;
+  t: string;
+}) {
+  const { tokens } = usePalette();
+  return (
+    <Card style={{ flex: 1, paddingHorizontal: 12, paddingVertical: 12 }}>
+      <Text variant="micro" style={{ color: tokens.text3 }}>{k}</Text>
+      <Text
+        tabular
+        variant="display-m"
+        style={{ color: tokens.text1, marginTop: 4 }}
+      >
+        {v}
+        <Text style={{ color: tokens.text2, fontFamily: 'GeistMono_400Regular', fontSize: 14, marginLeft: 6 }}>
+          {unit}
+        </Text>
+      </Text>
+      <Text variant="caption" style={{ color: tokens.text2, marginTop: 4, fontSize: 11 }}>
+        {t}
+      </Text>
+    </Card>
+  );
+}

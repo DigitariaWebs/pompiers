@@ -1,0 +1,73 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './app/**/*.{js,jsx,ts,tsx}',
+    './components/**/*.{js,jsx,ts,tsx}',
+  ],
+  presets: [require('nativewind/preset')],
+  theme: {
+    extend: {
+      colors: {
+        // Reference CSS vars so PaletteProvider can swap them at runtime.
+        base: 'var(--base)',
+        'surface-1': 'var(--surface-1)',
+        'surface-2': 'var(--surface-2)',
+        'surface-3': 'var(--surface-3)',
+        hairline: 'var(--hairline)',
+        'hairline-strong': 'var(--hairline-strong)',
+        'text-1': 'var(--text-1)',
+        'text-2': 'var(--text-2)',
+        'text-3': 'var(--text-3)',
+        accent: 'var(--accent)',
+        'accent-soft': 'var(--accent-soft)',
+        'accent-ring': 'var(--accent-ring)',
+        signal: 'var(--signal)',
+        success: 'var(--success)',
+        warning: 'var(--warning)',
+        danger: 'var(--danger)',
+      },
+      fontFamily: {
+        display: ['InstrumentSerif_400Regular'],
+        'display-italic': ['InstrumentSerif_400Regular_Italic'],
+        sans: ['Geist_400Regular'],
+        'sans-medium': ['Geist_500Medium'],
+        'sans-semibold': ['Geist_600SemiBold'],
+        'sans-light': ['Geist_300Light'],
+        mono: ['GeistMono_400Regular'],
+        'mono-medium': ['GeistMono_500Medium'],
+      },
+      fontSize: {
+        // Pairs are [size, lineHeight] — letterSpacing applied via tracking-* or inline.
+        'display-xl': [44, { lineHeight: 44, letterSpacing: '-1.1px' }],
+        'display-l': [32, { lineHeight: 33.6, letterSpacing: '-0.64px' }],
+        'display-m': [26, { lineHeight: 28.6, letterSpacing: '-0.39px' }],
+        'heading-l': [22, { lineHeight: 26.4, letterSpacing: '-0.22px' }],
+        'heading-m': [18, { lineHeight: 23.4 }],
+        'body-l': [17, { lineHeight: 25.5 }],
+        body: [15.5, { lineHeight: 23.25 }],
+        caption: [13, { lineHeight: 18.2 }],
+        micro: [11.5, { lineHeight: 14.95, letterSpacing: '0.69px' }],
+      },
+      spacing: {
+        's-1': 4,
+        's-2': 8,
+        's-3': 12,
+        's-4': 16,
+        's-5': 20,
+        's-6': 24,
+        's-8': 32,
+        's-12': 48,
+        's-16': 64,
+      },
+      borderRadius: {
+        'r-sm': 8,
+        'r-md': 12,
+        'r-card': 14,
+        'r-lg': 16,
+        'r-xl': 18,
+        'r-2xl': 20,
+      },
+    },
+  },
+  plugins: [],
+};

@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS variables — extracted from _input/Pompiers.html.
+   Default: neo dark (the retained direction). Other palettes/themes are
+   applied at runtime by PaletteProvider via NativeWind's vars() helper,
+   not by CSS class selectors here — this block is the bootstrap default. */
+:root {
+  --base: #0E0E10;
+  --surface-1: #15151A;
+  --surface-2: #1B1B22;
+  --surface-3: #22232B;
+  --hairline: rgba(242,242,240,0.06);
+  --hairline-strong: rgba(242,242,240,0.12);
+  --text-1: #F2F2F0;
+  --text-2: #9C9CA2;
+  --text-3: #5E5E66;
+  --accent: #E4032E;
+  --accent-soft: rgba(228,3,46,0.10);
+  --accent-ring: rgba(228,3,46,0.24);
+  --signal: #F5D300;
+  --success: #5DBB7C;
+  --warning: #E0A93A;
+  --danger: #E4032E;
+}
